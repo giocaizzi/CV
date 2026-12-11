@@ -37,7 +37,11 @@
           "inResume": true
         },
         {
-          "value": "Technical pre-sales on 10+ AI opportunities across banking, telco, retail, media and life sciences: tenders and orals, discovery workshops, PoCs and demos, scoping and cloud cost models. Speaker in AI trainings for developers and clients (Copilot Studio agents, explaining AI to C-levels); interviewer for GenAI hires.",
+          "value": "Helped roll out Claude across Jakala, an Anthropic partner deploying 3,000+ seats: built internal Claude Code plugins with MCP servers and skills, and trained colleagues on agent-assisted coding (subagents, skills, MCP, hooks, permissions). Now designing long-running cloud agents under zero-trust permissions and guardrails: control without interruptions.",
+          "inResume": true
+        },
+        {
+          "value": "Technical pre-sales on 10+ AI opportunities across banking, telco, retail, media and life sciences: tenders and orals, discovery workshops, PoCs and demos, scoping and cloud cost models; interviewer for GenAI hires.",
           "inResume": true
         },
         {
@@ -50,7 +54,7 @@
         },
         {
           "value": "Developed the vision-language pipeline estimating a meal's carbohydrates from one photo for the T.Conto app, with agents retrieving reference values from a vector store of official food-composition tables.",
-          "inResume": true
+          "inResume": false
         },
         {
           "value": "Own the production LLMOps lifecycle across OpenAI and Claude models (Azure AI Foundry, Copilot Studio, Vertex AI, Bedrock, Anthropic API): evaluation-driven development for groundedness and guardrailing, with end-to-end tracing via OpenTelemetry and Langfuse.",
