@@ -16,7 +16,7 @@
   {\linkedinLink{https://linkedin.com/in/giorgio-caizzi/} \githubLink{https://www.github.com/giocaizzi/}\\}
 
 %-----------SUMMARY-----------
-\resumeSummary{AI Engineer who embeds with enterprise clients to ship production AI end-to-end, from stakeholder requirements to RAG and agent systems in production. Self-taught into code as an environmental engineer, now delivering GenAI for banks, retail and the public sector.}
+\resumeSummary{AI architect and forward-deployed engineer who takes enterprise clients from discovery to production GenAI: workshops and demos with C-level sponsors, solution design on their cloud, RAG and agent systems shipped with evaluation-driven quality. Self-taught into code as an environmental engineer; builds daily with Claude Code and publishes its plugins.}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
@@ -25,12 +25,12 @@
   {Associate Manager, Products (prev. Senior Consultant)}{May 2024 -- Present}
   {Jakala S.p.A.}{Milan, Italy}
   {}
-  {{\textbf{Forward Deployed Engineer} on a Banca Generali engagement, now in its second year, scoped to the AI transformation of the whole bank: embedded with the client, taking requirements and presenting outcomes directly to C-level sponsors and non-technical business owners, delivering on their Microsoft stack (Azure, Copilot) as their Microsoft partner. The custom core is a production RAG over 600k pages of internal banking regulation (PDF, Word, Excel): structure-aware chunking, hierarchical retrieval and an event-driven sync pipeline into the bank's platforms, quality-gated by a golden evaluation set. In production, rolling out across 2k employees.},{Built a GraphQL wrapper over a SQL database with role-based access control, letting AI agents run SQL and geospatial queries scoped to each user's role. Non-technical users chat with their data beside a live map; productized for clients including Regione Lombardia and NielsenIQ.},{Led the engineering team that built an AI pipeline generating on-model product photography for Benetton (ComfyUI with Flux and off-the-shelf LoRAs on Azure GPUs) at up to 90 SKUs/day with a human in the loop, replacing studio photoshoots for most of the brand's ecommerce imagery by autumn 2025.},{Developed the vision-language pipeline that estimates a meal's carbohydrates from a single photo for T.Conto (a consumer nutrition app live on the App Store and Google Play), using agents to retrieve ingredient reference values from a vector store of the official food-composition tables.}}
+  {{\textbf{Forward Deployed Engineer} on a Banca Generali engagement, now in its second year, scoped to the AI transformation of the whole bank: embedded with the client, taking requirements and presenting outcomes directly to C-level sponsors and non-technical business owners, delivering on their Microsoft stack (Azure, Copilot) as their Microsoft partner. The custom core is a production RAG over 600k pages of internal banking regulation (PDF, Word, Excel): structure-aware chunking, hierarchical retrieval and an event-driven sync pipeline into the bank's platforms, quality-gated by a golden evaluation set. In production, rolling out across 2k employees.},{Technical pre-sales for AI deals: discovery workshops and live demos with business and IT stakeholders, solution scoping, estimates, proposals and RFP answers; train and mentor colleagues and clients on GenAI.},{Built a GraphQL wrapper over a SQL database with role-based access control, letting AI agents run SQL and geospatial queries scoped to each user's role. Non-technical users chat with their data beside a live map; productized for clients including Regione Lombardia and NielsenIQ.},{Led the engineering team that built an AI pipeline generating on-model product photography for Benetton (ComfyUI with Flux and off-the-shelf LoRAs on Azure GPUs) at up to 90 SKUs/day with a human in the loop, replacing studio photoshoots for most of the brand's ecommerce imagery by autumn 2025.},{Developed the vision-language pipeline that estimates a meal's carbohydrates from a single photo for T.Conto (a consumer nutrition app live on the App Store and Google Play), using agents to retrieve ingredient reference values from a vector store of the official food-composition tables.},{Own the production LLMOps lifecycle across OpenAI and Claude models (Azure AI Foundry, Copilot Studio, Vertex AI, Bedrock, Anthropic API): evaluation-driven development for groundedness and guardrailing, with end-to-end tracing via OpenTelemetry and Langfuse.}}
   \experienceElement
   {Environmental Engineer}{Feb. 2021 -- May 2024}
   {AECOM URS Italia S.p.A.}{Milan, Italy}
   {Remediation of contaminated industrial sites for ENI, Q8 and the US DoD.}
-  {{Built Python pipelines (geopandas, GDAL, rasterio, PostGIS) that turned days of manual GIS work into hours, open-sourced on GitHub as \href{https://github.com/giocaizzi/py3dinterpolations}{\underline{py3dinterpolations}}.}}
+  {{Built Python pipelines (geopandas, GDAL, rasterio, PostGIS) that turned days of manual GIS work into hours, open-sourced on GitHub as \href{https://github.com/giocaizzi/py3dinterpolations}{\underline{py3dinterpolations}}.},{Project management: proposals, bidding, budgeting, planning and client relations.}}
   \experienceElement
   {Brand Activation \& Live Events}{Nov. 2013 -- Feb. 2021}
   {Red Bull, GoPro EMEA}{Italy \& Europe}
@@ -57,10 +57,10 @@
 \section{Technical Skills}
 \begin{sectionElementsList}
   \skillsElement{1}{
+    \skillsItem{GenAI}{Claude Code \& Claude API, Azure AI Foundry, Copilot Studio, Vertex AI \& Bedrock, RAG \& retrieval, multimodal, agents \& MCP, evaluation-driven development}
     \skillsItem{Backend \& Systems}{Python \& TypeScript, FastAPI, REST \& GraphQL, event-driven pipelines \& queues, OpenTelemetry distributed tracing, Docker, CI/CD}
     \skillsItem{Data}{SQL \& NoSQL, Redis, vector \& graph stores}
     \skillsItem{Cloud \& Infrastructure}{Azure, GCP, Terraform (IaC), networking, serverless}
-    \skillsItem{GenAI}{RAG \& retrieval, multimodal, agents \& MCP, evaluation-driven development}
   }
 \end{sectionElementsList}
 
@@ -70,18 +70,18 @@
   \projectElement{
     \href{https://github.com/giocaizzi/ralph-copilot}{ralph-copilot}
     }{
-    autonomous agent loop for GitHub Copilot  \faStar 138
-  }{Copilot custom agents, git-as-memory}
+    autonomous agent-loop plugin for Claude Code, Copilot and 6 more harnesses  aStar 135
+  }{Claude Code plugins, subagents, git worktrees}
+  \projectElement{
+    \href{https://github.com/giocaizzi/harness}{harness}
+    }{
+    Claude Code plugin marketplace: 27 skills, 6 subagents and guard hooks
+  }{TypeScript, Claude Code plugins, hooks}
   \projectElement{
     \href{https://github.com/giocaizzi/greenhouse}{greenhouse}
     }{
-    smart-irrigation app exposing an MCP server to LLM agents
+    smart-irrigation app exposing 87 MCP tools, with a Claude Code plugin client
   }{Python, FastAPI, MCP, Docker}
-  \projectElement{
-    \href{https://github.com/giocaizzi/btc-cycles}{btc-cycles}
-    }{
-    bitcoin-cycle analytics with a live daily dashboard
-  }{Python, PyPI, CI/CD, plotly}
 \end{sectionElementsList}
 
 %-----------PERSONAL SKILLS-----------

@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/giocaizzi/CV/main/cv_builder/templates/resume/schema.json",
   "skillsColumns": 1,
   "summary": {
-    "value": "AI Engineer who embeds with enterprise clients to ship production AI end-to-end, from stakeholder requirements to RAG and agent systems in production. Self-taught into code as an environmental engineer, now delivering GenAI for banks, retail and the public sector.",
+    "value": "AI architect and forward-deployed engineer who takes enterprise clients from discovery to production GenAI: workshops and demos with C-level sponsors, solution design on their cloud, RAG and agent systems shipped with evaluation-driven quality. Self-taught into code as an environmental engineer; builds daily with Claude Code and publishes its plugins.",
     "inResume": true
   },
   "personalInfo": {
@@ -37,6 +37,10 @@
           "inResume": true
         },
         {
+          "value": "Technical pre-sales for AI deals: discovery workshops and live demos with business and IT stakeholders, solution scoping, estimates, proposals and RFP answers; train and mentor colleagues and clients on GenAI.",
+          "inResume": true
+        },
+        {
           "value": "Built a GraphQL wrapper over a SQL database with role-based access control, letting AI agents run SQL and geospatial queries scoped to each user's role. Non-technical users chat with their data beside a live map; productized for clients including Regione Lombardia and NielsenIQ.",
           "inResume": true
         },
@@ -49,8 +53,8 @@
           "inResume": true
         },
         {
-          "value": "Own the production LLMOps lifecycle: evaluation-driven development for groundedness and guardrailing, with end-to-end tracing and monitoring via OpenTelemetry, Langfuse and cloud-native dashboards.",
-          "inResume": false
+          "value": "Own the production LLMOps lifecycle across OpenAI and Claude models (Azure AI Foundry, Copilot Studio, Vertex AI, Bedrock, Anthropic API): evaluation-driven development for groundedness and guardrailing, with end-to-end tracing via OpenTelemetry and Langfuse.",
+          "inResume": true
         },
         {
           "value": "Led a 3-person team to ship, end-to-end on Azure, an AI geolocation game for GIS Day (Esri-sponsored) whose GenAI engine generated adaptive riddles from the target's and the player's coordinates — played by around 1,500 colleagues across Jakala.",
@@ -78,7 +82,7 @@
         },
         {
           "value": "Project management: proposals, bidding, budgeting, planning and client relations.",
-          "inResume": false
+          "inResume": true
         }
       ],
       "inResume": true
@@ -134,6 +138,10 @@
     }
   ],
   "technicalSkills": {
+    "GenAI": {
+      "value": "Claude Code & Claude API, Azure AI Foundry, Copilot Studio, Vertex AI & Bedrock, RAG & retrieval, multimodal, agents & MCP, evaluation-driven development",
+      "inResume": true
+    },
     "Backend & Systems": {
       "value": "Python & TypeScript, FastAPI, REST & GraphQL, event-driven pipelines & queues, OpenTelemetry distributed tracing, Docker, CI/CD",
       "inResume": true
@@ -146,10 +154,6 @@
       "value": "Azure, GCP, Terraform (IaC), networking, serverless",
       "inResume": true
     },
-    "GenAI": {
-      "value": "RAG & retrieval, multimodal, agents & MCP, evaluation-driven development",
-      "inResume": true
-    },
     "Geospatial": {
       "value": "PostGIS, GDAL, geopandas, shapely, rasterio, ArcGIS & QGIS",
       "inResume": false
@@ -159,14 +163,21 @@
     {
       "name": "ralph-copilot",
       "url": "https://github.com/giocaizzi/ralph-copilot",
-      "description": "autonomous agent loop for GitHub Copilot  /latex{\\faStar} 138",
-      "technologies": "Copilot custom agents, git-as-memory",
+      "description": "autonomous agent-loop plugin for Claude Code, Copilot and 6 more harnesses  /latex{\faStar} 135",
+      "technologies": "Claude Code plugins, subagents, git worktrees",
+      "inResume": true
+    },
+    {
+      "name": "harness",
+      "url": "https://github.com/giocaizzi/harness",
+      "description": "Claude Code plugin marketplace: 27 skills, 6 subagents and guard hooks",
+      "technologies": "TypeScript, Claude Code plugins, hooks",
       "inResume": true
     },
     {
       "name": "greenhouse",
       "url": "https://github.com/giocaizzi/greenhouse",
-      "description": "smart-irrigation app exposing an MCP server to LLM agents",
+      "description": "smart-irrigation app exposing 87 MCP tools, with a Claude Code plugin client",
       "technologies": "Python, FastAPI, MCP, Docker",
       "inResume": true
     },
@@ -175,7 +186,7 @@
       "url": "https://github.com/giocaizzi/btc-cycles",
       "description": "bitcoin-cycle analytics with a live daily dashboard",
       "technologies": "Python, PyPI, CI/CD, plotly",
-      "inResume": true
+      "inResume": false
     },
     {
       "name": "py3dinterpolations",
