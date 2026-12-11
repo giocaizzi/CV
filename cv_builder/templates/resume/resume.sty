@@ -3,7 +3,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Giorgio Caizzi
 % giocaizzi@gmail.com
-% version 2.1 (07/14/2026)
+% version 2.2 (12/11/2026)
 % original template by: XXXX
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -82,11 +82,12 @@
 \renewcommand{\footrulewidth}{0pt}
 
 % Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.7in}
-\addtolength{\textheight}{1.2in}
+% 0.4in sides, ~0.3in top and bottom
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.75in}
+\addtolength{\textheight}{1.55in}
 
 \urlstyle{same}
 
@@ -99,6 +100,23 @@
 % font GoSans (same as sans from ModernCV cover letter)
 % https://tug.org/FontCatalogue/gosans/
 \usepackage[sfdefault]{GoSans}
+
+% -------------------------
+% SPACING SCALE
+% -------------------------
+% Every vertical gap comes from this scale, largest between sections,
+% smallest within an entry, so related items group and sections breathe.
+\newlength{\cvSectionBefore}\setlength{\cvSectionBefore}{7pt}  % content -> next section title
+\newlength{\cvSectionAfter}\setlength{\cvSectionAfter}{3pt}    % section rule -> first entry
+\newlength{\cvEntrySep}\setlength{\cvEntrySep}{6pt}            % entry -> entry
+\newlength{\cvHeadToBody}\setlength{\cvHeadToBody}{3pt}        % entry header -> description/bullets
+\newlength{\cvBulletSep}\setlength{\cvBulletSep}{2.5pt}        % bullet -> bullet
+\newlength{\cvRowSep}\setlength{\cvRowSep}{1.5pt}              % compact rows (skills, projects)
+\newlength{\cvInset}\setlength{\cvInset}{8pt}                  % entries inset from section rule
+
+% body text (summary, descriptions, bullets, skills): slightly smaller
+% than \small but with generous leading (~1.26x) so dense lines stay readable
+\newcommand{\cvBody}{\fontsize{9.5pt}{12pt}\selectfont}
 
 % -------------------------
 % SECTIONS
@@ -121,64 +139,49 @@
   % horizontal line
   \titlerule
 ]
-% tighten vertical space around section titles (left, before, after).
-% Small explicit gaps, paired with a small negative at the end of
-% sectionElementsList — predictable spacing, no title/content overlap.
-\titlespacing*{\section}{0pt}{2.0em}{0.8em}
+% vertical space around section titles (left, before, after)
+\titlespacing*{\section}{0pt}{\cvSectionBefore}{\cvSectionAfter}
 
 
 % -------------------------
 % SECTION ELEMENT ENVIROMENT
 % -------------------------
-% experienceElement List
-\newenvironment{sectionElementsList}{
-  \begin{itemize}[leftmargin=0.15in, label={}]
-    }{
-  \end{itemize}
-  % reduce space after last item
-  \vspace{-2.25em}
+% experienceElement List; optional argument: gap between elements
+\newenvironment{sectionElementsList}[1][\cvEntrySep]{%
+  \begin{itemize}[leftmargin=\cvInset, label={}, topsep=0pt, partopsep=0pt,
+    parsep=0pt, itemsep=#1]%
+}{%
+  \end{itemize}%
 }
 
-\newcommand{\sectionElement}[1]{
-  \vspace{-0.7em}
-  \item #1
+\newcommand{\sectionElement}[1]{%
+  \item #1%
 }
 
 % -------------------------
 % experienceElement
 
 % 6 arguments:  position, date, company, location. Optionally, description and keypoints
-\newcommand{\experienceElement}[6]{
-  \sectionElement{
-    % table with 2 rows
-    % spands 97% of the text width
-    % [t] aligns content to the top
-    % l@{\extracolsep{\fill}}r creates 2 columns with equal width
-    % the first column is left aligned (l)
-    % the second column is right aligned (r)
-    % @{\extracolsep{\fill}} insert space that automatically streches to fill the width of the column
-    \begin{center}
-      \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1} & #2 \\
-        \textit{\small#3} & \textit{\small #4}
-        % if argument 5 is empty, do nothing
-      \end{tabular*}
-      \ifblank{#5}{}{
-        \begin{tabular*}{0.92\textwidth}[t]{@{}p{0.92\textwidth}@{}}
-          \small #5\\
-        \end{tabular*}
-      }
-      \ifblank{#6}{}{
-        % space between description and bullet points
-        \vspace{-0.7em}
-        %itemsep space between items
-        %parsep space between paragraphs within an item
-        \begin{itemize}[itemsep=0.01em, parsep=0pt]
-          \forcsvlist{\experienceElementSubListItem}{#6}
-        \end{itemize}
-      }
-    \end{center}
-  }
+\newcommand{\experienceElement}[6]{%
+  \sectionElement{%
+    % header: title and date, subtitle and location, flush to both edges
+    \begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{#1} & #2 \\
+      \textit{\small #3} & \textit{\small #4}
+    \end{tabular*}%
+    % optional description, aligned with the header
+    \ifblank{#5}{}{%
+      \par\vspace{\cvHeadToBody}%
+      {\cvBody #5\par}%
+    }%
+    % optional bullet points
+    \ifblank{#6}{}{%
+      \begin{itemize}[leftmargin=1.1em, topsep=\cvHeadToBody, partopsep=0pt,
+        parsep=0pt, itemsep=\cvBulletSep]
+        \forcsvlist{\experienceElementSubListItem}{#6}
+      \end{itemize}%
+    }%
+  }%
 }
 
 % -------------------------
@@ -191,7 +194,7 @@
   % to be a smaller, vertically centered bullet point.
   \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
   \item
-  \small{#1 }
+  {\cvBody #1\par}
 }
 
 % % -------------------------
@@ -204,10 +207,11 @@
   \end{simpleSkillsEnv}
 }
 
-\newenvironment{simpleSkillsEnv}{
-  \begin{itemize}[leftmargin=0in, itemsep=0.02em, parsep=0pt]
-    }{
-  \end{itemize}
+\newenvironment{simpleSkillsEnv}{%
+  \begin{itemize}[leftmargin=0pt, topsep=0pt, partopsep=0pt, parsep=0pt,
+    itemsep=\cvRowSep]
+    }{%
+  \end{itemize}%
 }
 
 
@@ -231,7 +235,7 @@
   %renw command no bullet points
   \renewcommand\labelitemii{}
   \item
-  \textbf{\small #1}: \small #2 \\
+  {\cvBody\textbf{#1}: #2\par}
 }
 
 % ignore items
@@ -262,32 +266,29 @@
 % projectHeading
 
 % 2 arguments
-\newcommand{\projectElement}[3]{
-  \sectionElement{
-    \begin{tabular*}{0.97\textwidth}[t]{lr@{\extracolsep{\fill}}r}
-      \faGithubSquare{} 
-      \small\textbf{#1 } & 
-      \scriptsize #2 & 
-      \scriptsize#3
-    \end{tabular*}
-    \vspace{-0.4em}
-  }
+\newcommand{\projectElement}[3]{%
+  \sectionElement{%
+    \begin{tabular*}{\linewidth}[t]{@{}l@{\hspace{0.6em}}l@{\extracolsep{\fill}}r@{}}
+      \faGithubSquare{}~\small\textbf{#1} &
+      \footnotesize #2 &
+      \footnotesize #3
+    \end{tabular*}%
+  }%
 }
 
 
 % -------------------------
 % HEADER
 % -------------------------
-% 3 arguments: name, info row, links row
+% 3 arguments: name, info row, links row (info and links share one line)
 \newcommand{\resumeHeader}[3]{
   \begin{center}
-    \textbf{\Huge \bfseries #1} \\
-    \vspace{3pt}
-    \small #2\\
-    \vspace{3pt}
-    #3
+    \textbf{\huge \bfseries #1} \\
+    \vspace{4pt}
+    \small #2 | #3
   \end{center}
-  \vspace{-30pt}
+  % center adds a list gap below; bring the summary up to the scale
+  \vspace{-\cvEntrySep}
 }
 
 % Info items (to be used conditionally in template)
@@ -334,14 +335,9 @@
 % SUMMARY
 % -------------------------
 % 1 argument: profile/summary text shown under the header
-\newcommand{\resumeSummary}[1]{
-  % small gap from the header/links row above
-  \vspace{24pt}
+\newcommand{\resumeSummary}[1]{%
   \par\noindent
-  {\small #1}
-  % trim the gap before the first section (partially offsets the section's
-  % "before" space, leaving a small gap under the summary).
-  \vspace{-1.5em}
+  {\cvBody #1\par}%
 }
 
 % -------------------------

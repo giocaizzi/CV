@@ -89,7 +89,7 @@
 
 %-----------PROJECTS-----------
 \section{Projects}
-\begin{sectionElementsList}
+\begin{sectionElementsList}[\cvRowSep]
 <% for project in cv.projects if project.inResume %>
   \projectElement{
     \href{<< project.url >>}{<< project.name >>}
