@@ -108,23 +108,12 @@
   ],
   "education": [
     {
-      "degree": "MSc (102/110) and BSc (97/110) in Environmental & Land Planning Engineering",
+      "degree": "MSc and BSc in Environmental \\& Land Planning Engineering",
       "institution": "Politecnico di Milano",
       "location": "Milan, Italy",
       "startDate": "Sep. 2014",
       "endDate": "Dec. 2020",
-      "details": {
-        "msc": {
-          "label": "Relevant coursework",
-          "courses": "computer science (30/30), GIS & spatial data, statistical models & stochastic processes, remote sensing",
-          "thesis": ""
-        },
-        "bsc": {
-          "label": "Theses",
-          "courses": "PM2.5 spatial-interpolation algorithm (Wiseair S.r.l.); facility-location optimization for Milan's public water network (MM S.p.A.)",
-          "thesis": ""
-        }
-      },
+      "details": {},
       "inResume": true
     },
     {
