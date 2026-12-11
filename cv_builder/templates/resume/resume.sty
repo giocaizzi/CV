@@ -3,7 +3,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Giorgio Caizzi
 % giocaizzi@gmail.com
-% version 2.2 (12/11/2026)
+% version 2.3 (12/11/2026)
 % original template by: XXXX
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -271,7 +271,7 @@
     \begin{tabular*}{\linewidth}[t]{@{}l@{\hspace{0.6em}}l@{\extracolsep{\fill}}r@{}}
       \faGithubSquare{}~\small\textbf{#1} &
       \footnotesize #2 &
-      \footnotesize #3
+      \footnotesize \ifblank{#3}{}{[#3]}
     \end{tabular*}%
   }%
 }
