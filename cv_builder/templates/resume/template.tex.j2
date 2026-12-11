@@ -45,6 +45,18 @@
 <% endfor %>
 \end{sectionElementsList}
 
+%-----------PROJECTS-----------
+\section{Projects}
+\begin{sectionElementsList}[\cvRowSep]
+<% for project in cv.projects if project.inResume %>
+  \projectElement{
+    \href{<< project.url >>}{<< project.name >>}
+    }{
+    << project.description | latex >>
+  }{<< project.technologies | latex >>}
+<% endfor %>
+\end{sectionElementsList}
+
 %-----------EDUCATION-----------
 \section{Education}
 \begin{sectionElementsList}
@@ -85,18 +97,6 @@
     \skillsItem{<< skill_name | latex >>}{<< skill.value | latex >>}
 <% endfor %>
   }
-\end{sectionElementsList}
-
-%-----------PROJECTS-----------
-\section{Projects}
-\begin{sectionElementsList}[\cvRowSep]
-<% for project in cv.projects if project.inResume %>
-  \projectElement{
-    \href{<< project.url >>}{<< project.name >>}
-    }{
-    << project.description | latex >>
-  }{<< project.technologies | latex >>}
-<% endfor %>
 \end{sectionElementsList}
 
 %-----------PERSONAL SKILLS-----------
